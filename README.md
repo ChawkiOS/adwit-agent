@@ -52,3 +52,9 @@ Full definitions and examples: [`adwit_agent/taxonomy.yaml`](adwit_agent/taxonom
 ## Contributing
 
 Feedback on the taxonomy is the most useful contribution right now: missing categories, unclear boundaries, examples. Please open an issue.
+
+## License
+
+[GNU AGPL-3.0](LICENSE). You can use, modify and share this code. If you run a modified version as a service, you must publish your changes under the same license.
+
+Copyright © 2026 Chaouki Messaoudi.
