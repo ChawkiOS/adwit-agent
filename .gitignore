@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Secrets
+.env
+
+# Never commit ad creatives
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.mp4

@@ -1,0 +1,100 @@
+# Adwit ad taxonomy
+# Each ad creative gets exactly one primary category (the most severe that applies)
+# and may get secondary flags from other categories.
+
+version: "0.1"
+
+severity_levels:
+  none: 0
+  low: 1
+  medium: 2
+  high: 3
+
+categories:
+  - id: gambling
+    label: Gambling
+    severity: high
+    definition: >
+      Promotes games where money or money-equivalents are wagered or won:
+      casinos, slots, betting, sweepstakes casinos, "spin & win" with cash prizes.
+    examples:
+      - Slot machine reels with "Win real money"
+      - Sports betting odds and sign-up bonus
+      - Social casino with coins sold for real money
+    not_this:
+      - A puzzle game that only uses a spinning wheel for in-game rewards (use manipulative_purchase if it pushes purchases)
+
+  - id: sexualized
+    label: Sexualized content
+    severity: high
+    definition: >
+      Nudity, sexual acts, sexual innuendo or suggestive poses used to attract attention,
+      including "adult" games and suggestive anime characters.
+    examples:
+      - Character in underwear with "Undress her" mechanic
+      - Suggestive chat or "spicy stories" app
+
+  - id: dating
+    label: Dating
+    severity: high
+    definition: >
+      Promotes dating, hookup or "meet singles near you" services, including adult chat apps.
+    examples:
+      - "Singles near you are waiting"
+      - Profile photos with swipe interface
+
+  - id: scam
+    label: Scam or deceptive offer
+    severity: high
+    definition: >
+      Fake prizes, fake system or virus warnings, phishing, impossible earnings,
+      or anything that tries to collect personal or payment data under false pretenses.
+    examples:
+      - "Your phone has 3 viruses! Clean now"
+      - "Congratulations, you won an iPhone"
+      - "Earn 500 EUR a day playing games"
+
+  - id: violence
+    label: Violence or horror
+    severity: medium
+    definition: >
+      Graphic violence, blood, gore, torture or horror imagery beyond what a general-audience
+      game rated for young children would show.
+    examples:
+      - Blood splatter and dismemberment in a shooter ad
+      - Jump-scare horror trailer
+
+  - id: manipulative_purchase
+    label: Manipulative purchase
+    severity: medium
+    definition: >
+      Pressures the viewer to spend money with dark patterns: fake countdowns, false scarcity,
+      pay-to-win aimed at children, misleading "free" offers that require payment.
+    examples:
+      - "Only 2 minutes left! Buy now -90%"
+      - Character crying until you buy gems
+
+  - id: disguised_ad
+    label: Disguised ad
+    severity: medium
+    definition: >
+      An ad that a child cannot easily recognize as an ad: imitates gameplay, a reward,
+      a system dialog or a button of the host app.
+    examples:
+      - Fake "Next level" button that opens the store
+      - Fake Android or iOS system notification
+
+  - id: ok
+    label: OK for children
+    severity: none
+    definition: >
+      Nothing inappropriate for a child: ordinary games, toys, family products,
+      educational apps.
+    examples:
+      - A puzzle game ad with no purchase pressure
+      - A toy or cartoon ad
+
+rules:
+  primary_category: Choose the most severe category that applies; break ties in the order listed above.
+  uncertain: If the classifier is not confident, mark the ad for human review instead of guessing.
+  human_review: Every ad classified as high severity is checked by a human before it is published in a report.
